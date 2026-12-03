@@ -177,21 +177,21 @@ class model():
     def printing(self, sol_before, sol_after):
         """ Printing relevant information """
         print(f'Results of the model for a coffee season:')
-        print((f'Percentage of consumable coffee at harvest: {round(100
-                *(sol_before.y[0,-1]+sol_before.y[1,-1]))}%'))
-        print((f'Percentage of consumable coffee at the end of the season: '
-              f'{round( 100*(sol_after.y[0,-1]
-                +sol_after.y[1,-1]))}%'))
-        print((f'Amount of CBB at the beginning of the season: {round(
-                 self.parameters['kappa_b']*sol_before.y[2,0])} '
-                'CBB/tree'))
-        print((f'Amount of CBB at the end of the season: {round(
-                self.parameters['kappa_b']*(sol_after.y[2,-1]
-                +sol_after.y[3,-1]))} CBB/tree'))
+        print(f'Percentage of consumable coffee at harvest: '
+              f'{round(100*(sol_before.y[0,-1]+sol_before.y[1,-1]))}%')
+        print(f'Percentage of consumable coffee at the end of the season: '
+              f'{round( 100*(sol_after.y[0,-1] +sol_after.y[1,-1]))}%')
+        print(f'Amount of CBB at the beginning of the season: '
+              f'{round(self.parameters['kappa_b']*sol_before.y[2,0])} '
+               'CBB/tree')
+        print(f'Amount of CBB at the end of the season: '
+              f'{round(self.parameters['kappa_b']*(sol_after.y[2,-1]
+                +sol_after.y[3,-1]))} '
+               'CBB/tree')
         print(' ')
         if (sol_before.status or sol_after.status)!=0:
-           print(('Check, one of the integrations did not reach the end '
-                  'of the integration interval.'))
+           print('Check, one of the integrations did not reach the end '
+                 'of the integration interval.')
            print(' ')
 
     def plotting(self, sol_before, sol_after):
@@ -330,10 +330,11 @@ class multiseason():
 
         # Printing relevant information
         print(f'Results of multiple coffee seasons:')
-        print(f'Initial amount of CBBs: {self.parameters['b0']}')
-        print((f'CBBs at the end of season {ny+1}: '
-               f'{round(self.parameters['bo']
-                  *self.parameters['kappa_b'])} CBB/tree '))
+        print(f'Initial amount of CBBs: {self.parameters['b0']} '
+               'CBB/tree ')
+        print(f'CBBs at the end of season {ny+1}: '
+              f'{round(self.parameters['bo']*self.parameters['kappa_b'])} '
+               'CBB/tree ')
         print(' ')
 
         # Plotting the population graphs 
@@ -489,10 +490,10 @@ class map_1d():
 
     def printing(self, g, bo_array, stable_pts, unstable_pts, et):
         """ Printing relevant map's information """
-        print((f'Percentage of coffee harvested: '
-               f'{self.parameters['phi']*100:.0f}%'))
-        print((f'CBBs coming from outside in each season after the 1st: '
-               f'{self.parameters['mu']} CBB/tree'))
+        print(f'Percentage of coffee harvested: '
+              f'{self.parameters['phi']*100:.0f}%')
+        print(f'CBBs coming from outside in each season after the 1st: '
+              f'{self.parameters['mu']} CBB/tree')
         if self.parameters['switch']:
            print('Using variable reproduction rate')
         else:
@@ -509,30 +510,30 @@ class map_1d():
             print('threshold: repelling or unstable fixed point')
             print('Note:')
             print('For any value of initial free CBB/tree in the interval')
-            print((f'[{stable_pts[0]}, {unstable_pts[0]}) the '
-                   f'amount of free CBB at the start of subsequent seasons'))
-            print((f'decreases to {stable_pts[0]} CBB/tree if one '
-                   f'maintains at least {self.parameters['phi']*100:.0f}% '
-                    'of harvesting.'))
-            print(('Whereas for any value of initial free CBB/tree in the '
-                  'interval'))
-            print((f'({unstable_pts[0]}, {stable_pts[1]}] the '
-                  f'amount of free CBB at the start of subsequent seasons'))
-            print((f'increases to {stable_pts[1]} CBB/tree if one '
+            print(f'[{stable_pts[0]}, {unstable_pts[0]}) the '
+                   'amount of free CBB at the start of subsequent seasons')
+            print(f'decreases to {stable_pts[0]} CBB/tree if one '
+                  f'maintains at least {self.parameters['phi']*100:.0f}% '
+                   'of harvesting.')
+            print('Whereas for any value of initial free CBB/tree in the '
+                  'interval')
+            print(f'({unstable_pts[0]}, {stable_pts[1]}] the '
+                   'amount of free CBB at the start of subsequent seasons')
+            print(f'increases to {stable_pts[1]} CBB/tree if one '
                   f'maintains at least {self.parameters['phi']*100:.0f}% of '
-                   'harvesting.'))
+                   'harvesting.')
         else:
             print(f'The only attractor: {stable_pts[0]} CBB/tree')
             print('-------------------------------------------------------')
             print('attractor: attracting or stable fixed point')
             print('Note:')
-            print(('Owing to CBB immigration for any value of initial '
-                  'free CBB/tree'))
-            print(('the amount of free CBB at the start of subsequent '
-                   'seasons increases'))
-            print((f'to {stable_pts[0]} CBB/tree if one maintains '
-                   f'{self.parameters['phi']*100:.0f}% of harvesting or '
-                    'less.'))
+            print('Owing to CBB immigration for any value of initial '
+                  'free CBB/tree')
+            print('the amount of free CBB at the start of subsequent '
+                  'seasons increases')
+            print(f'to {stable_pts[0]} CBB/tree if one maintains '
+                  f'{self.parameters['phi']*100:.0f}% of harvesting or '
+                   'less.')
         print(' ')
         print(f'Execution time of the map: {et/60} min')
         print(' ')
@@ -729,8 +730,8 @@ class bpoints():
         df.set_index('Harvesting(%)', inplace=True)
 
         # Printing relevant information
-        print((f'CBBs coming from outside: '
-               f'{self.parameters['mu']} CBB/tree'))
+        print(f'CBBs coming from outside: {self.parameters['mu']} '
+               'CBB/tree')
         if self.parameters['switch']:
            print('Using variable reproduction rate')
         else:
@@ -741,20 +742,20 @@ class bpoints():
         print('attractor (CBB/tree): attracting or stable fixed point')
         print('threshold (CBB/tree): repelling or unstable fixed point')
         print('Note:')
-        print(('1) To be able to control the infestation of CBB choose a '
-               'percentage'))
-        print(('of harvesting such that the initial free CBB/tree in the '
-               'first'))
+        print('1) To be able to control the infestation of CBB choose a '
+              'percentage')
+        print('of harvesting such that the initial free CBB/tree in the '
+              'first')
         print('season is less than the corresponding threshold.')
-        print(('2) Graph scale on the vertical axis is split: lower values '
-               '0 to 500'))
-        print(('correspond to the threshold and first attractor branch; '
-               'higher'))
-        print(('values 1 to 7 ×10^4 correspond to the second attractor '
-               'branch.'))
+        print('2) Graph scale on the vertical axis is split: lower values '
+              '0 to 500')
+        print('correspond to the threshold and first attractor branch; '
+              'higher')
+        print('values 1 to 7 ×10^4 correspond to the second attractor '
+              'branch.')
         print(' ')
-        print((f'Execution time of the bifurcation diagram: '
-              f'{execution_time/60} min'))
+        print(f'Execution time of the bifurcation diagram: '
+              f'{execution_time/60} min')
         print(f'Using {process_nums} CPU cores in parallel')
         print(' ')
 

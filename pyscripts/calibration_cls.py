@@ -238,8 +238,8 @@ class estimation():
             file_path_w = Path('..') / 'data' / 'params_varrepro.csv'
             file_path_r = Path('..') / 'data' / 'params_varrepro_fixed.csv'
         else:
-            print(('Writing file of parameters: '
-                   '../data/params_constrepro.csv'))
+            print('Writing file of parameters: '
+                   '../data/params_constrepro.csv')
             file_path_w = Path('..') / 'data' / 'params_constrepro.csv'
             file_path_r = Path('..') / 'data' / 'params_constrepro_fixed.csv'
         try:
