@@ -31,6 +31,8 @@ cd cbbim_harv
 - pandas
 - matplotlib
 - IPython
+### Compatibility
+Tested with Python 3.14.
 ## Usage  
 To reproduce results similar to those in Marcano et al 2021:
 ```bash  
