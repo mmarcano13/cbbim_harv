@@ -535,7 +535,7 @@ class map_1d():
                   f'{self.parameters['phi']*100:.0f}% of harvesting or '
                    'less.')
         print(' ')
-        print(f'Execution time of the map: {et/60} min')
+        print(f'Execution time of the map: {et/60:.2f} min')
         print(' ')
 
     def plotting(self, g, bo_array, stable_pts, unstable_pts):
@@ -755,7 +755,7 @@ class bpoints():
               'branch.')
         print(' ')
         print(f'Execution time of the bifurcation diagram: '
-              f'{execution_time/60} min')
+              f'{execution_time/60:.2f} min')
         print(f'Using {process_nums} CPU cores in parallel')
         print(' ')
 
